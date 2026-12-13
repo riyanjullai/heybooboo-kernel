@@ -108,16 +108,21 @@ _ARM64_GKI_MODULES_LIST = [
     "drivers/android/binder/rust_binder.ko",
     "drivers/char/hw_random/cctrng.ko",
     "drivers/misc/open-dice.ko",
+    "drivers/net/wireless/ath/ath.ko",
+    "drivers/net/wireless/ath/ath9k/ath9k_common.ko",
+    "drivers/net/wireless/ath/ath9k/ath9k_hw.ko",
+    "drivers/net/wireless/ath/ath9k/ath9k_htc.ko",
     "drivers/ptp/ptp_kvm.ko",
     "drivers/virt/halla/exynos-hvm.ko",
     "fs/efivarfs/efivarfs.ko",
     "fs/pstore/pstore_blk.ko",
     "fs/pstore/pstore_zone.ko",
+    "net/mac80211/mac80211.ko",
+    "net/wireless/cfg80211.ko",
     "sound/pci/hda/snd-hda-codec-hdmi.ko",
     "sound/soc/generic/snd-soc-audio-graph-card.ko",
     "sound/soc/generic/snd-soc-simple-card-utils.ko",
 ]
-
 _X86_GKI_MODULES_LIST = [
     # keep sorted
     "drivers/ptp/ptp_kvm.ko",

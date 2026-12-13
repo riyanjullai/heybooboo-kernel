@@ -115,14 +115,6 @@ jobs:
       # do help (the 32-thread build host does the same compile in 134 s). A larger runner
       # would cut this several-fold, it just costs money that ~30 min of unwatched
       # wall-clock does not obviously justify.
-      - name: Install Buildozer and configure module outputs
-        working-directory: gki
-        run: |
-          go install github.com/bazel-contrib/buildtools/v10/buildozer@v10.2.0
-
-          "$(go env GOPATH)/bin/buildozer" \
-            'add module_outs drivers/net/wireless/ath/ath9k/ath9k_htc.ko net/mac80211/mac80211.ko drivers/net/wireless/ath/ath9k/ath9k_common.ko net/wireless/cfg80211.ko drivers/net/wireless/ath/ath.ko drivers/net/wireless/ath/ath9k/ath9k_hw.ko' \
-            @@//common:kernel_aarch64
       - name: Build the GKI kernel
         working-directory: gki
         run: tools/bazel build //common:kernel_aarch64_gki_artifacts

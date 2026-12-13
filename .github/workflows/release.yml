@@ -141,8 +141,10 @@ jobs:
           [ -n "$REL" ] || { echo "no kernel release string in vmlinux" >&2; exit 1; }
           NAME="heybooboo-${REL%%-android*}-g${KVER_SCM}"
           echo "REL_NAME=$NAME" >> "$GITHUB_ENV"
+          MODULES_SRC="gki/bazel-bin" \
           buildtools/scripts/release.sh \
-            gki/bazel-bin/common/kernel_aarch64_gki_artifacts/boot.img "out/${NAME}.zip"
+          gki/bazel-bin/common/kernel_aarch64_gki_artifacts/boot.img \
+          "out/${NAME}.zip"
           img=$(ls out/*-spl*.img)
           echo "REL_SPL=$(basename "$img" | sed -E 's/.*-spl([0-9-]+)\.img/\1/')" >> "$GITHUB_ENV"
           ls -l out/

@@ -277,8 +277,7 @@ common_kernel(
     kmi_symbol_list_strict_mode = True,
     make_goals = _GKI_AARCH64_MAKE_GOALS,
     makefile = ":Makefile",
-    module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64"),
-    module_outs = [
+    module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64") + [
         "drivers/net/wireless/ath/ath9k/ath9k.ko",
         "drivers/net/wireless/ath/ath9k/ath9k_common.ko",
         "drivers/net/wireless/ath/ath9k/ath9k_hw.ko",

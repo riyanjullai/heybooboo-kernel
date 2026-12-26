@@ -278,10 +278,9 @@ common_kernel(
     make_goals = _GKI_AARCH64_MAKE_GOALS,
     makefile = ":Makefile",
     module_implicit_outs = get_gki_modules_list("arm64") + get_kunit_modules_list("arm64") + [
+        # ath9k.ko is not in the upstream GKI module list; the other
+        # ath9k family outputs are already declared there.
         "drivers/net/wireless/ath/ath9k/ath9k.ko",
-        "drivers/net/wireless/ath/ath9k/ath9k_common.ko",
-        "drivers/net/wireless/ath/ath9k/ath9k_hw.ko",
-        "drivers/net/wireless/ath/ath9k/ath9k_htc.ko",
     ],
     post_defconfig_fragments = ["arch/arm64/configs/heybooboo_gki.fragment"],
     protected_module_names_list = ":gki_aarch64_protected_module_names",

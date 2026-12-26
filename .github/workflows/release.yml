@@ -10,6 +10,8 @@
 name: release
 
 on:
+  push:
+    branches: [kodiak-modules]
   workflow_dispatch:
     inputs:
       release_tag:
@@ -30,6 +32,7 @@ jobs:
     env:
       MANIFEST: https://android.googlesource.com/kernel/manifest
       BRANCH: common-android16-6.12
+      STOCK_DEVICE: kodiak
 
     steps:
       # The dispatch ref decides what gets built, so there is no branch input to get
@@ -44,6 +47,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: riyanjullai/heybooboo-build
+          ref: kodiak-modules
           path: buildtools
 
       # Headroom rather than necessity: measured peak was 59 GB of the runner's 145 GB.
@@ -141,7 +145,7 @@ jobs:
           [ -n "$REL" ] || { echo "no kernel release string in vmlinux" >&2; exit 1; }
           NAME="heybooboo-${REL%%-android*}-g${KVER_SCM}"
           echo "REL_NAME=$NAME" >> "$GITHUB_ENV"
-          MODULES_SRC="gki/bazel-bin" \
+          MODULES_SRC="gki/bazel-bin" STOCK_DEVICE="$STOCK_DEVICE" \
           buildtools/scripts/release.sh \
           gki/bazel-bin/common/kernel_aarch64_gki_artifacts/boot.img \
           "out/${NAME}.zip"
@@ -165,7 +169,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           cat > notes.md <<MD
-          Kernel \`${REL_NAME}\` for the Pixel 11 Pro Fold (yogi).
+          Kernel \`${REL_NAME}\` for the Pixel 11 Pro XL (kodiak, Tensor G6 / malibu).
 
           Built from \`${{ github.ref_name }}\` at \`${KVER_SCM}\`, gated against stock
           security patch level **${REL_SPL}**.
